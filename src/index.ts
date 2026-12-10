@@ -203,20 +203,34 @@ export const sorries = [
     "womp womp"
 ]
 
+const CORS = {
+    "access-control-allow-origin": "*",
+    "access-control-allow-methods": "GET, HEAD, OPTIONS",
+    "access-control-allow-headers": "content-type",
+};
+
 export default {
     fetch(request) {
         const url = new URL(request.url);
 
+        if (request.method === "OPTIONS") {
+            return new Response(null, { status: 204, headers: CORS });
+        }
+
         if (url.pathname !== "/") {
-            return new Response(null, {status: 404});
+            return new Response(null, { status: 404, headers: CORS });
         }
 
         if (request.method != "GET" && request.method != "HEAD") {
-            return new Response(null, { status: 405, headers: { allow: "GET, HEAD" } });
+            return new Response(null, {
+                status: 405,
+                headers: { ...CORS, allow: "GET, HEAD, OPTIONS" },
+            });
         }
 
         return new Response(sorries[Math.floor(Math.random() * sorries.length)], {
             headers: {
+                ...CORS,
                 "content-type": "text/plain; charset=utf-8",
                 "cache-control": "no-store",
             },
