@@ -367,7 +367,7 @@ const CORS = {
 };
 
 export default {
-    fetch(request) {
+    fetch(request: any) {
         const url = new URL(request.url);
 
         if (request.method === "OPTIONS") {
